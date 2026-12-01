@@ -1,48 +1,58 @@
 # Dolços del Japó
 
-Un petit portal en català amb fitxes de dorayaki i daifuku. Utilitza HTML, CSS, JavaScript i Parcel.
+Web en català sobre el dorayaki i el daifuku, amb fotografies, vídeos i un filtre per buscar-los pel nom. Projecte d’Eines HTML i CSS I de la UOC, continuat a la PAC 2.
 
-## Posar-lo en marxa
+## Treballar en local
 
-Cal Node.js 22 o superior i npm. `.nvmrc` indica la branca 24 de Node.js.
+Cal Node.js 22 o superior i npm. La versió indicada a `.nvmrc` és la 24.
+
+Executa aquestes ordres des de la carpeta on hi ha `package.json`.
 
 ```sh
 npm ci
 npm start
 ```
 
-Parcel mostra l’adreça local al terminal, habitualment `http://localhost:1234`.
+Obre l’adreça que mostra Parcel al terminal, normalment `http://localhost:1234`. Deixa el terminal obert mentre treballes.
 
-## Generar la versió de producció
+## Generar el web per publicar-lo
 
-Amb el servidor de desenvolupament aturat, aquesta ordre crea la carpeta `dist`.
+Atura el servidor amb Ctrl+C i executa aquesta ordre.
 
 ```sh
 npm run build
 ```
 
-`netlify.toml` configura aquesta compilació, el directori publicat i les rutes `/`, `/categoria`, `/det1`, `/det2` i `/links`.
+El resultat es desa a `dist`. `netlify.toml` indica l’ordre de compilació, la carpeta que es publica i les rutes del web.
 
-## Fitxers
+## On és cada cosa
 
 | Carpeta o fitxer | Contingut |
 | --- | --- |
 | `src/*.html` | Les cinc pàgines |
 | `src/partials/` | Capçalera i peu compartits |
-| `src/css/styles.css` | Estils de la pàgina |
-| `src/js/categoria.js` | Filtre dels dolços pel nom |
-| `src/js/galeria.js` | Enllaços de les fotografies i inici de la galeria |
-| `src/img/` | Fotografies JPEG |
-| `src/licenses/` | Llicències de les dues biblioteques |
-| `.posthtmlrc` | Configuració de les inclusions HTML |
+| `src/css/styles.css` | Estils |
+| `src/js/categoria.js` | Filtre pel nom del dolç |
+| `src/js/galeria.js` | Ampliació de les fotografies |
+| `src/img/` | Fotografies JPEG originals |
+| `src/licenses/` | Llicències de la galeria i les icones |
+| `.posthtmlrc` | Inclusió de la capçalera i el peu |
+| `sharp.config.json` | Qualitat de les fotografies generades |
+
+## Fotografies
+
+Els originals es conserven a `src/img/`. En compilar, Parcel i Sharp generen les versions JPEG i WebP amb la qualitat configurada a 80.
+
+`srcset` i `sizes` permeten triar una fotografia adequada a l’espai que ocupa. Als detalls, `picture` mostra un retall vertical en mòbil i un d’horitzontal en pantalles més amples. La fotografia petita de matxa ocupa 180 píxels d’amplada i té versions de 180 i 360 píxels per a densitats `1x` i `2x`.
+
+Les galeries carreguen miniatures i obren un JPEG més gran quan les amplies. El JavaScript crea l’enllaç al voltant del `picture` sencer i manté el peu de foto amb els crèdits.
+
+La taula de pesos, els autors i les fonts són a [RECURSOS.md](RECURSOS.md). Els crèdits també es poden consultar a `/links`.
 
 ## Paquets
 
-Parcel compila el web, rimraf neteja els resultats anteriors i npm-run-all encadena les tasques. `posthtml-include` incorpora la capçalera i el peu.
+Parcel compila el web. `posthtml-include` incorpora la capçalera i el peu, i Sharp processa les fotografies. `rimraf` neteja els fitxers generats i `npm-run-all` encadena les tasques.
 
-- `baguettebox.js` amplia les fotografies de les galeries i permet recórrer-les amb les fletxes. Els peus de foto mantenen els crèdits a la vista ampliada.
-- `bootstrap-icons` aporta els pictogrames de cerca, llista i navegació. Només s’utilitza el paquet d’icones de Bootstrap.
+`baguettebox.js` permet ampliar les fotografies i passar-les amb les fletxes. `bootstrap-icons` aporta les icones de cerca, llista i navegació.
 
-`package-lock.json` fixa les versions resoltes. `.gitignore` exclou `node_modules`, `.parcel-cache`, `dist`, fitxers locals del sistema i còpies ZIP.
-
-Les fonts i els crèdits són a `/links` i al [registre de recursos](RECURSOS.md).
+`package-lock.json` fixa les versions resoltes. `node_modules`, `dist` i `.parcel-cache` estan exclosos de Git.

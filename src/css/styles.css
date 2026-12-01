@@ -86,7 +86,8 @@ figcaption { margin-top: 0.65rem; color: #655b50; font-size: 0.8rem; line-height
 .section { margin: 1rem 0 4rem; padding-top: 2rem; border-top: 1px solid #c5bcae; }
 .section-heading { margin-bottom: 2rem; }
 .sweet-card { margin-bottom: 2rem; border-top: 1px solid #c5bcae; }
-.sweet-card > img { width: 100%; }
+.sweet-card picture { display: block; }
+.sweet-card img { width: 100%; }
 .card-copy { padding: 1.5rem 0; }
 .card-copy .eyebrow { margin-bottom: 0.7rem; }
 .card-copy h2 a, .card-copy h3 a { color: #292622; text-decoration: none; }
@@ -129,6 +130,9 @@ figcaption { margin-top: 0.65rem; color: #655b50; font-size: 0.8rem; line-height
 .fact-box h2 { font-size: 1.1rem; letter-spacing: -0.015em; }
 .fact-box ul { margin: 0; padding-left: 1.2rem; }
 .fact-box .small { margin-bottom: 0; }
+.ingredient-photo { margin-top: 1rem; }
+.ingredient-photo picture { display: block; }
+.ingredient-photo img { width: 180px; }
 .next-detail { padding-top: 1.5rem; border-top: 1px solid #c5bcae; }
 .sources-section { margin-bottom: 3rem; }
 .source-list { padding-left: 1.2rem; }
@@ -163,6 +167,7 @@ code { font-family: Consolas, monospace; font-size: 0.85em; overflow-wrap: break
 
 .media-section { margin: 3rem 0; padding-top: 2rem; border-top: 1px solid #c5bcae; }
 .gallery figure { margin-bottom: 1.5rem; }
+.gallery picture { display: block; }
 .gallery img { width: 100%; height: auto; }
 .video-frame { position: relative; height: 0; padding-bottom: 56.25%; margin: 1.5rem 0 0.75rem; }
 .video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
@@ -176,11 +181,11 @@ code { font-family: Consolas, monospace; font-size: 0.85em; overflow-wrap: break
 
 @supports (object-fit: cover) {
   @media (min-width: 640px) {
-    .sweet-card > img { height: 260px; object-fit: cover; }
+    .sweet-card img { height: 260px; object-fit: cover; }
     .gallery img { height: 220px; object-fit: cover; }
   }
   @media (min-width: 900px) {
-    .sweet-card > img { height: 320px; }
+    .sweet-card img { height: 320px; }
   }
 }
 

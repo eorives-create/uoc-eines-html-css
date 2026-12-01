@@ -5,15 +5,16 @@ const figures = document.querySelectorAll('.gallery figure');
 
 for (let index = 0; index < figures.length; index += 1) {
   const figure = figures[index];
-  const image = figure.querySelector('img');
+  const picture = figure.querySelector('picture');
+  const image = picture.querySelector('img');
   const link = document.createElement('a');
 
-  // El src de la imatge ja conté la ruta resolta per Parcel.
+  // El src apunta al JPEG gran; srcset permet carregar una miniatura.
   link.href = image.src;
   link.setAttribute('aria-label', 'Amplia la fotografia. ' + image.alt);
   link.setAttribute('data-caption', figure.querySelector('figcaption').textContent);
-  figure.insertBefore(link, image);
-  link.appendChild(image);
+  figure.insertBefore(link, picture);
+  link.appendChild(picture);
 }
 
 baguetteBox.run('.gallery', { buttons: true, animation: false });

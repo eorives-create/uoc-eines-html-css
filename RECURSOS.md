@@ -2,7 +2,7 @@
 
 ## Fotografies
 
-Els originals són JPEG sense retoc. El CSS en retalla la presentació i Parcel optimitza les còpies de producció.
+Els JPEG originals es conserven a `src/img/`. Parcel genera amb Sharp les versions en JPEG i WebP de diferents mides. Les fotografies principals dels detalls tenen un retall horitzontal per a escriptori i un de vertical per a mòbil.
 
 | Fitxer | Ús | Autoria i títol | Origen | Llicència |
 | --- | --- | --- | --- | --- |
@@ -14,6 +14,31 @@ Els originals són JPEG sense retoc. El CSS en retalla la presentació i Parcel 
 | `src/img/daifuku-maduixa.jpg` | Daifuku | Jaonun · Japanese sweets, Mochi, Daifuku | [Pixabay](https://pixabay.com/photos/japanese-sweets-mochi-daifuku-6041179/) | [Pixabay](https://pixabay.com/service/license-summary/) |
 | `src/img/daifuku-plat.jpg` | Daifuku | Han Sen · A Mochi With Strawberry | [Pexels](https://www.pexels.com/photo/a-mochi-with-strawberry-10676682/) | [Pexels](https://www.pexels.com/license/) |
 | `src/img/matxa-pols.jpg` | Daifuku | Cup of Couple · Matcha Powder in a Bowl | [Pexels](https://www.pexels.com/photo/matcha-powder-in-a-bowl-8474099/) | [Pexels](https://www.pexels.com/license/) |
+
+## Optimització de les fotografies
+
+Mesures de la compilació de producció de l’1 de desembre de 2026. Cada fila compara el JPEG original amb una versió WebP que utilitza el web. S’han triat les versions de 800 píxels d’amplada, excepte `daifuku.jpg`, de 640 píxels. Els pesos s’expressen en kB decimals, equivalents a 1.000 bytes.
+
+| Fitxer original | Format original | Format nou | Mida nova | Original (kB) | WebP (kB) | Reducció |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| `dorayaki-matcha.jpg` | JPEG | WebP | 800 × 754 | 1.542,6 | 35,2 | 97,7% |
+| `daifuku.jpg` | JPEG | WebP | 640 × 480 | 297,2 | 32,7 | 89,0% |
+| `dorayaki-tall.jpg` | JPEG | WebP | 800 × 569 | 2.944,3 | 31,1 | 98,9% |
+| `dorayaki-matxa.jpg` | JPEG | WebP | 800 × 1143 | 3.062,2 | 54,8 | 98,2% |
+| `dorayaki-farciment.jpg` | JPEG | WebP | 800 × 537 | 2.944,8 | 29,3 | 99,0% |
+| `daifuku-maduixa.jpg` | JPEG | WebP | 800 × 600 | 292,5 | 47,4 | 83,8% |
+| `daifuku-plat.jpg` | JPEG | WebP | 800 × 532 | 994,2 | 31,1 | 96,9% |
+| `matxa-pols.jpg` | JPEG | WebP | 800 × 533 | 2.212,5 | 24,8 | 98,9% |
+
+La reducció inclou el canvi de dimensions, la compressió i el format. Els originals de més resolució són els que baixen més de pes. Les dues fotografies de Pixabay ja partien de 1.280 píxels d’amplada i tenen menys marge de reducció que les fotografies més grans.
+
+Comparant JPEG i WebP amb les mateixes dimensions i qualitat configurada a 80, les versions WebP de la taula pesen entre un 13,7% i un 25,2% menys. En mides molt petites el resultat pot canviar: la fotografia de matxa de 180 píxels pesa 3,1 kB en JPEG i 3,3 kB en WebP.
+
+Les ampliacions de les galeries utilitzen JPEG de 1.600 píxels d’amplada, o de 1.280 quan l’original ja té aquesta mida.
+
+## Processament d’imatges
+
+[Sharp](https://sharp.pixelplumbing.com/), de Lovell Fuller, amb llicència Apache-2.0. S’utilitza durant la compilació de Parcel per generar les variants de les fotografies.
 
 ## Informació sobre els dolços
 

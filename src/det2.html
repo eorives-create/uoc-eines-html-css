@@ -18,7 +18,39 @@
       <p class="lead">Una coberta de mochi amb un farciment dolç a dins. L’anko i la maduixa són dues de les opcions.</p>
     </header>
     <figure class="detail-photo">
-      <img src="./img/daifuku.jpg" alt="Diversos daifuku blancs de superfície empolsada, apilats sobre un plat blau" width="1280" height="960">
+      <picture>
+        <source
+          media="(max-width: 639px)"
+          type="image/webp"
+          srcset="./img/daifuku.jpg?as=webp&amp;width=480&amp;height=600 480w,
+                    ./img/daifuku.jpg?as=webp&amp;width=768&amp;height=960 768w"
+          sizes="90vw"
+          width="480"
+          height="600">
+        <source
+          media="(max-width: 639px)"
+          type="image/jpeg"
+          srcset="./img/daifuku.jpg?width=480&amp;height=600 480w,
+                    ./img/daifuku.jpg?width=768&amp;height=960 768w"
+          sizes="90vw"
+          width="480"
+          height="600">
+        <source
+          type="image/webp"
+          srcset="./img/daifuku.jpg?as=webp&amp;width=600&amp;height=400 600w,
+                    ./img/daifuku.jpg?as=webp&amp;width=960&amp;height=640 960w,
+                    ./img/daifuku.jpg?as=webp&amp;width=1200&amp;height=800 1200w"
+          sizes="(min-width: 845px) 760px, 90vw">
+        <img
+          src="./img/daifuku.jpg?width=960&amp;height=640"
+          srcset="./img/daifuku.jpg?width=600&amp;height=400 600w,
+                    ./img/daifuku.jpg?width=960&amp;height=640 960w,
+                    ./img/daifuku.jpg?width=1200&amp;height=800 1200w"
+          sizes="(min-width: 845px) 760px, 90vw"
+          alt="Diversos daifuku blancs de superfície empolsada, apilats sobre un plat blau"
+          width="960"
+          height="640">
+      </picture>
       <figcaption>Daifuku de mochi blanc en un plat blau. Jaonun, Pixabay.</figcaption>
     </figure>
     <div class="detail-body">
@@ -37,6 +69,23 @@
           <li>Pasta dolça de mongeta vermella a la versió d’anko</li>
           <li>Anko de mongeta blanca i matxa a la versió de matxa</li>
         </ul>
+        <figure class="ingredient-photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="./img/matxa-pols.jpg?as=webp&amp;width=180 1x,
+                      ./img/matxa-pols.jpg?as=webp&amp;width=360 2x">
+            <img
+              src="./img/matxa-pols.jpg?width=180"
+              srcset="./img/matxa-pols.jpg?width=180 1x,
+                      ./img/matxa-pols.jpg?width=360 2x"
+              alt="Un bol de matxa en pols al costat d’un batedor de bambú"
+              width="180"
+              height="120"
+              loading="lazy">
+          </picture>
+          <figcaption>Matxa en pols. Cup of Couple.</figcaption>
+        </figure>
       </aside>
     </div>
     <section class="media-section" aria-labelledby="galeria-daifuku">
@@ -44,15 +93,66 @@
       <p class="small gallery-help" hidden>Selecciona una fotografia per ampliar-la. Pots passar-les amb les fletxes i tancar amb Esc.</p>
       <div class="gallery">
         <figure>
-          <img src="./img/daifuku-maduixa.jpg" alt="Daifuku tallat amb una maduixa al centre i una capa de pasta fosca sota la coberta blanca" width="1280" height="960" loading="lazy">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="./img/daifuku-maduixa.jpg?as=webp&amp;width=400 400w,
+                      ./img/daifuku-maduixa.jpg?as=webp&amp;width=800 800w,
+                      ./img/daifuku-maduixa.jpg?as=webp&amp;width=1200 1200w"
+              sizes="(min-width: 1245px) 357px, (min-width: 640px) calc(30vw - 16px), 90vw">
+            <img
+              src="./img/daifuku-maduixa.jpg?width=1280"
+              srcset="./img/daifuku-maduixa.jpg?width=400 400w,
+                      ./img/daifuku-maduixa.jpg?width=800 800w,
+                      ./img/daifuku-maduixa.jpg?width=1200 1200w"
+              sizes="(min-width: 1245px) 357px, (min-width: 640px) calc(30vw - 16px), 90vw"
+              alt="Daifuku tallat amb una maduixa al centre i una capa de pasta fosca sota la coberta blanca"
+              width="1280"
+              height="960"
+              loading="lazy">
+          </picture>
           <figcaption>El tall deixa veure la maduixa i les capes del dolç. Jaonun.</figcaption>
         </figure>
         <figure>
-          <img src="./img/daifuku-plat.jpg" alt="Un dolç de mochi obert amb una maduixa, presentat en un plat blau" width="6048" height="4024" loading="lazy">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="./img/daifuku-plat.jpg?as=webp&amp;width=400 400w,
+                      ./img/daifuku-plat.jpg?as=webp&amp;width=800 800w,
+                      ./img/daifuku-plat.jpg?as=webp&amp;width=1200 1200w"
+              sizes="(min-width: 1245px) 357px, (min-width: 640px) calc(30vw - 16px), 90vw">
+            <img
+              src="./img/daifuku-plat.jpg?width=1600"
+              srcset="./img/daifuku-plat.jpg?width=400 400w,
+                      ./img/daifuku-plat.jpg?width=800 800w,
+                      ./img/daifuku-plat.jpg?width=1200 1200w"
+              sizes="(min-width: 1245px) 357px, (min-width: 640px) calc(30vw - 16px), 90vw"
+              alt="Un dolç de mochi obert amb una maduixa, presentat en un plat blau"
+              width="1600"
+              height="1065"
+              loading="lazy">
+          </picture>
           <figcaption>Una altra presentació amb maduixa. Han Sen.</figcaption>
         </figure>
         <figure>
-          <img src="./img/matxa-pols.jpg" alt="Un bol de matxa en pols al costat d’un batedor de bambú" width="5808" height="3872" loading="lazy">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="./img/matxa-pols.jpg?as=webp&amp;width=400 400w,
+                      ./img/matxa-pols.jpg?as=webp&amp;width=800 800w,
+                      ./img/matxa-pols.jpg?as=webp&amp;width=1200 1200w"
+              sizes="(min-width: 1245px) 357px, (min-width: 640px) calc(30vw - 16px), 90vw">
+            <img
+              src="./img/matxa-pols.jpg?width=1600"
+              srcset="./img/matxa-pols.jpg?width=400 400w,
+                      ./img/matxa-pols.jpg?width=800 800w,
+                      ./img/matxa-pols.jpg?width=1200 1200w"
+              sizes="(min-width: 1245px) 357px, (min-width: 640px) calc(30vw - 16px), 90vw"
+              alt="Un bol de matxa en pols al costat d’un batedor de bambú"
+              width="1600"
+              height="1067"
+              loading="lazy">
+          </picture>
           <figcaption>Matxa en pols. Cup of Couple.</figcaption>
         </figure>
       </div>
