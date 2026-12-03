@@ -64,10 +64,34 @@ p { margin: 0 0 1rem; }
 .nav-list { display: flex; flex-wrap: wrap; margin: 1.25rem 0 0; padding: 0; list-style: none; }
 .nav-list li { margin-right: 1.4rem; }
 .nav-list li:last-child { margin-right: 0; }
-.nav-list a { display: inline-block; padding: 0.5rem 0; color: #292622; text-decoration: none; }
+.nav-list a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: #292622;
+  text-decoration: none;
+  transition: color .2s ease-out;
+}
 .nav-list a[aria-current="page"] { border-bottom: 2px solid #833c43; font-weight: 700; }
-.nav-list a:hover { text-decoration: underline; }
+.nav-list a:hover, .nav-list a:focus {
+  color: #833c43;
+  text-decoration: underline;
+}
 .hero { padding: 3.2rem 0; }
+.hero-photo img {
+  clip-path: polygon(
+    10% 0,
+    90% 0,
+    100% 10%,
+    100% 78%,
+    88% 78%,
+    88% 90%,
+    78% 90%,
+    78% 100%,
+    10% 100%,
+    0 90%,
+    0 10%
+  );
+}
 .eyebrow { margin-bottom: 1rem; color: #833c43; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .lead { max-width: 40rem; color: #655b50; font-size: 1.2rem; line-height: 1.6; }
 .button {
@@ -78,10 +102,20 @@ p { margin: 0 0 1rem; }
   background: #833c43;
   font-weight: 700;
   text-decoration: none;
+  transition: background-color .2s ease-out;
 }
-.button:hover { background: #662d34; }
+.button:hover, .button:focus { background: #662d34; }
 .bi { margin-right: 0.3em; }
-.button .bi, .text-link .bi { margin-right: 0; margin-left: 0.4em; }
+.button .bi, .text-link .bi {
+  display: inline-block;
+  margin-right: 0;
+  margin-left: 0.4em;
+  transition: transform .2s ease-out;
+}
+.button:hover .bi, .button:focus .bi,
+.text-link:hover .bi, .text-link:focus .bi {
+  transform: translateX(4px);
+}
 figcaption { margin-top: 0.65rem; color: #655b50; font-size: 0.8rem; line-height: 1.5; }
 .section { margin: 1rem 0 4rem; padding-top: 2rem; border-top: 1px solid #c5bcae; }
 .section-heading { margin-bottom: 2rem; }
@@ -94,6 +128,45 @@ figcaption { margin-top: 0.65rem; color: #655b50; font-size: 0.8rem; line-height
 .card-copy h2 a:hover, .card-copy h3 a:hover { text-decoration: underline; }
 .card-copy p:last-child { margin-bottom: 0; }
 .text-link { font-weight: 700; }
+.tea-note {
+  margin: 0 0 4rem;
+  padding: 2rem 0;
+  border-top: 1px solid #c5bcae;
+}
+.tea-note h2 { font-size: 1.65rem; }
+.tea-note p:last-child { margin-bottom: 0; }
+.tea-note .source-reference { margin-top: 0; }
+.tassa-matxa {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+  fill: #809b45;
+  flex-shrink: 0;
+}
+.tassa-matxa .cor-capa {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tassa-matxa.preparada .cor-capa { opacity: 0; }
+.tassa-matxa.animada .cor-capa {
+  animation: apareix-cor .8s ease-out 1 both;
+}
+.tassa-matxa.animada .cor-mig { animation-delay: .4s; }
+.tassa-matxa.animada .cor-interior { animation-delay: .8s; }
+
+@keyframes apareix-cor {
+  from {
+    opacity: 0;
+    transform: scale(.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .source-note { margin: 0 0 4rem; padding: 2rem 0; border-top: 2px solid #833c43; }
 .source-note h2 { max-width: 32rem; font-size: 1.65rem; }
 .source-note p { max-width: 48rem; }
@@ -148,6 +221,8 @@ code { font-family: Consolas, monospace; font-size: 0.85em; overflow-wrap: break
   h1 { font-size: 4rem; }
   .sweet-list { display: flex; flex-wrap: wrap; margin-left: -1rem; margin-right: -1rem; }
   .sweet-card { width: calc(50% - 2rem); margin-left: 1rem; margin-right: 1rem; }
+  .tea-note { display: flex; align-items: center; }
+  .tassa-matxa { margin: 0 2.5rem 0 0; }
 }
 
 @media (min-width: 900px) {
@@ -202,4 +277,16 @@ code { font-family: Consolas, monospace; font-size: 0.85em; overflow-wrap: break
   font-family: inherit;
   font-size: 0.9rem;
   line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tassa-matxa.animada .cor-capa { animation: none; }
+  .tassa-matxa.preparada .cor-capa { opacity: 1; }
+  .button, .button .bi, .text-link .bi, .nav-list a {
+    transition: none;
+  }
+  .button:hover .bi, .button:focus .bi,
+  .text-link:hover .bi, .text-link:focus .bi {
+    transform: none;
+  }
 }

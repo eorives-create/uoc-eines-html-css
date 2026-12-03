@@ -30,11 +30,12 @@ El resultat es desa a `dist`. `netlify.toml` indica l’ordre de compilació, la
 | Carpeta o fitxer | Contingut |
 | --- | --- |
 | `src/*.html` | Les cinc pàgines |
-| `src/partials/` | Capçalera i peu compartits |
+| `src/partials/` | Capçalera, peu i dibuix de la tassa |
 | `src/css/styles.css` | Estils |
 | `src/js/categoria.js` | Filtre pel nom del dolç |
 | `src/js/galeria.js` | Ampliació de les fotografies |
-| `src/img/` | Fotografies JPEG originals |
+| `src/js/portada.js` | Activa l’animació quan es veu la tassa |
+| `src/img/` | Fotografies JPEG originals i SVG de la tassa |
 | `src/licenses/` | Llicències de la galeria i les icones |
 | `.posthtmlrc` | Inclusió de la capçalera i el peu |
 | `sharp.config.json` | Qualitat de les fotografies generades |
@@ -48,6 +49,18 @@ Els originals es conserven a `src/img/`. En compilar, Parcel i Sharp generen les
 Les galeries carreguen miniatures i obren un JPEG més gran quan les amplies. El JavaScript crea l’enllaç al voltant del `picture` sencer i manté el peu de foto amb els crèdits.
 
 La taula de pesos, els autors i les fonts són a [RECURSOS.md](RECURSOS.md). Els crèdits també es poden consultar a `/links`.
+
+## Retall de la portada
+
+La foto de portada té les cantonades tallades i dos esglaons a baix a la dreta. El retall està fet amb `clip-path: polygon()` a `src/css/styles.css`. Els punts van en percentatges perquè la forma es mantingui quan la foto canvia de mida. El peu de foto es llegeix a sota.
+
+## Tassa i transicions
+
+El dibuix és a `src/img/tassa-matxa.svg`. La portada l’inclou en línia des de `src/partials/tassa-matxa.html` per poder animar les capes del cor des del full d’estils.
+
+L’animació comença quan arribes a la tassa i se’n veu almenys la meitat. Les tres capes del cor apareixen una rere l’altra i el cor queda visible. Sense JavaScript o sense `IntersectionObserver`, el dibuix es veu sencer des del principi.
+
+Els botons i els enllaços del menú canvien de color quan hi passes el ratolí o hi arribes amb el teclat. Les fletxes també es mouen una mica. Amb l’opció de reduir el moviment, el cor es veu sencer i les transicions es desactiven.
 
 ## Paquets
 
