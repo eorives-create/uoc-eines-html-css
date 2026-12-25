@@ -244,6 +244,14 @@ code { font-family: Consolas, monospace; font-size: 0.85em; overflow-wrap: break
 .gallery figure { margin-bottom: 1.5rem; }
 .gallery picture { display: block; }
 .gallery img { width: 100%; height: auto; }
+.video-button {
+  border: 0;
+  margin: 0 0 0.75rem;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+.video-button:focus { outline: 3px solid #833c43; outline-offset: 5px; }
 .video-frame { position: relative; height: 0; padding-bottom: 56.25%; margin: 1.5rem 0 0.75rem; }
 .video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 .video-summary { margin-top: 1.5rem; }

@@ -7,6 +7,7 @@
   <title>Daifuku · Dolços del Japó</title>
   <link rel="stylesheet" href="./css/styles.css">
   <script type="module" src="./js/galeria.js"></script>
+  <script type="module" src="./js/video.js"></script>
 </head>
 <body>
   <include src="src/partials/header.html" locals='{"inici": "false", "categoria": "false", "fonts": "false"}'></include>
@@ -160,17 +161,11 @@
     <section class="media-section" aria-labelledby="video-daifuku">
       <h2 id="video-daifuku">Daifuku amb maduixa</h2>
       <p class="prose">Recetas Japonesas prepara un daifuku amb maduixa i anko, conegut com a ichigo daifuku.</p>
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/RlxA1rA7O4E?cc_load_policy=1&amp;cc_lang_pref=es&amp;hl=ca&amp;rel=0"
-          title="Elaboració de daifuku de Recetas Japonesas, en castellà"
-          width="560"
-          height="315"
-          loading="lazy"
-          allow="encrypted-media; picture-in-picture"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen></iframe>
-      </div>
+      <button type="button" class="button video-button" id="carrega-video" aria-controls="reproductor" hidden>Carrega el vídeo</button>
+      <div class="video-frame" id="reproductor"
+        data-src="https://www.youtube-nocookie.com/embed/RlxA1rA7O4E?cc_load_policy=1&amp;cc_lang_pref=es&amp;hl=ca&amp;rel=0"
+        data-titol="Elaboració de daifuku de Recetas Japonesas, en castellà"
+        hidden></div>
       <p class="small">Vídeo de <span lang="es">Recetas Japonesas</span> en castellà, amb subtítols automàtics. <a href="https://www.youtube.com/watch?v=RlxA1rA7O4E">Obre la demostració de daifuku a YouTube</a>.</p>
       <div class="prose video-summary">
         <h3>Una maduixa al centre</h3>
