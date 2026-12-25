@@ -6,6 +6,7 @@
   <meta name="description" content="Coneix el dorayaki i el daifuku, dos dolços japonesos amb ingredients i textures diferents.">
   <title>Inici · Dolços del Japó</title>
   <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/portada.js"></script>
 </head>
 <body>
   <include src="src/partials/header.html" locals='{"inici": "page", "categoria": "false", "fonts": "false"}'></include>
@@ -59,7 +60,8 @@
               sizes="(min-width: 1245px) 544px, (min-width: 640px) calc(45vw - 16px), 90vw"
               alt="Dorayaki amb farciment de matxa i anko"
               width="800"
-              height="754">
+              height="754"
+              loading="lazy">
           </picture>
           <div class="card-copy">
             <h3><a href="/det1">Dorayaki</a></h3>
@@ -82,7 +84,8 @@
               sizes="(min-width: 1245px) 544px, (min-width: 640px) calc(45vw - 16px), 90vw"
               alt="Diversos daifuku blancs en un plat blau"
               width="640"
-              height="480">
+              height="480"
+              loading="lazy">
           </picture>
           <div class="card-copy">
             <h3><a href="/det2">Daifuku</a></h3>
@@ -107,6 +110,5 @@
     </aside>
   </main>
   <include src="src/partials/footer.html"></include>
-  <script type="module" src="./js/portada.js"></script>
 </body>
 </html>
