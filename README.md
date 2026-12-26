@@ -1,6 +1,6 @@
 # Dolços del Japó
 
-Web en català sobre el dorayaki i el daifuku, amb fotografies, vídeos i un filtre per buscar-los pel nom. Projecte d’Eines HTML i CSS I de la UOC, continuat a la PAC 2.
+Web en català sobre el dorayaki i el daifuku, amb fotografies, vídeos i un filtre per buscar-los pel nom. Projecte d’Eines HTML i CSS I de la UOC, continuat a la PAC 3.
 
 ## Treballar en local
 
@@ -35,6 +35,7 @@ El resultat es desa a `dist`. `netlify.toml` indica l’ordre de compilació, la
 | `src/js/categoria.js` | Filtre pel nom del dolç |
 | `src/js/galeria.js` | Ampliació de les fotografies |
 | `src/js/portada.js` | Activa l’animació quan es veu la tassa |
+| `src/js/video.js` | Carrega el reproductor quan es prem el botó |
 | `src/img/` | Fotografies JPEG originals i SVG de la tassa |
 | `src/licenses/` | Llicències de la galeria i les icones |
 | `.posthtmlrc` | Inclusió de la capçalera i el peu |

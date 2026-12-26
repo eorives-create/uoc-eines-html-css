@@ -2,7 +2,7 @@
   "name": "dolcos-del-japo",
   "version": "1.0.0",
   "private": true,
-  "description": "Portal divulgatiu de dolços japonesos. PAC 2 d’Eines HTML i CSS I.",
+  "description": "Portal divulgatiu de dolços japonesos. PAC 3 d’Eines HTML i CSS I.",
   "source": "src/*.html",
   "scripts": {
     "start": "npm-run-all clean parcel:dev",
