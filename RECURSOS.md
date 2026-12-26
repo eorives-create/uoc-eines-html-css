@@ -19,12 +19,12 @@ A la portada, la foto de Gu Ko té un retall esglaonat fet amb `clip-path`.
 
 ## Optimització de les fotografies
 
-Mesures de la compilació de producció de l’1 de desembre de 2026. Cada fila compara el JPEG original amb una versió WebP que utilitza el web. S’han triat les versions de 800 píxels d’amplada, excepte `daifuku.jpg`, de 640 píxels. Els pesos s’expressen en kB decimals, equivalents a 1.000 bytes.
+Mesures de la compilació de producció del 26 de desembre de 2026. Cada fila compara el JPEG original amb una versió WebP que utilitza el web. S’han triat les versions de 800 píxels d’amplada, excepte `dorayaki-matcha.jpg` i `daifuku.jpg`, de 680 píxels. Els pesos s’expressen en kB decimals, equivalents a 1.000 bytes.
 
 | Fitxer original | Format original | Format nou | Mida nova | Original (kB) | WebP (kB) | Reducció |
 | --- | --- | --- | --- | ---: | ---: | ---: |
-| `dorayaki-matcha.jpg` | JPEG | WebP | 800 × 754 | 1.542,6 | 35,2 | 97,7% |
-| `daifuku.jpg` | JPEG | WebP | 640 × 480 | 297,2 | 32,7 | 89,0% |
+| `dorayaki-matcha.jpg` | JPEG | WebP | 680 × 641 | 1.542,6 | 21,9 | 98,6% |
+| `daifuku.jpg` | JPEG | WebP | 680 × 510 | 297,2 | 36,6 | 87,7% |
 | `dorayaki-tall.jpg` | JPEG | WebP | 800 × 569 | 2.944,3 | 31,1 | 98,9% |
 | `dorayaki-matxa.jpg` | JPEG | WebP | 800 × 1143 | 3.062,2 | 54,8 | 98,2% |
 | `dorayaki-farciment.jpg` | JPEG | WebP | 800 × 537 | 2.944,8 | 29,3 | 99,0% |
@@ -34,7 +34,7 @@ Mesures de la compilació de producció de l’1 de desembre de 2026. Cada fila 
 
 La reducció inclou el canvi de dimensions, la compressió i el format. Els originals de més resolució són els que baixen més de pes. Les dues fotografies de Pixabay ja partien de 1.280 píxels d’amplada i tenen menys marge de reducció que les fotografies més grans.
 
-Comparant JPEG i WebP amb les mateixes dimensions i qualitat configurada a 80, les versions WebP de la taula pesen entre un 13,7% i un 25,2% menys. En mides molt petites el resultat pot canviar: la fotografia de matxa de 180 píxels pesa 3,1 kB en JPEG i 3,3 kB en WebP.
+Comparant JPEG i WebP amb les mateixes dimensions i qualitat configurada a 80, les versions WebP de la taula pesen entre un 12,9% i un 33,5% menys. En mides molt petites el resultat pot canviar: la fotografia de matxa de 180 píxels pesa 3,1 kB en JPEG i 3,3 kB en WebP.
 
 Les ampliacions de les galeries utilitzen JPEG de 1.600 píxels d’amplada, o de 1.280 quan l’original ja té aquesta mida.
 
