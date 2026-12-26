@@ -2,9 +2,7 @@ const input = document.getElementById('nom-dolc');
 const cards = document.querySelectorAll('[data-nom]');
 const status = document.getElementById('resultats');
 
-document.getElementById('filtre').hidden = false;
-
-input.addEventListener('input', () => {
+function filterCards() {
   const query = input.value.trim().toLowerCase();
   let total = 0;
 
@@ -22,4 +20,8 @@ input.addEventListener('input', () => {
   } else {
     status.textContent = 'Es mostren ' + total + ' dolços.';
   }
-});
+}
+
+input.addEventListener('input', filterCards);
+// Aplica el filtre si algú ha escrit abans que es carregui l'script.
+if (input.value) filterCards();

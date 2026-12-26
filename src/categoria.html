@@ -6,6 +6,7 @@
   <meta name="description" content="Explora el dorayaki i el daifuku i filtra la selecció pel nom del dolç.">
   <title>Els dolços · Dolços del Japó</title>
   <link rel="stylesheet" href="./css/styles.css">
+  <noscript><style>#filtre { display: none; }</style></noscript>
   <script type="module" src="./js/categoria.js"></script>
 </head>
 <body>
@@ -16,7 +17,7 @@
       <p class="lead">Massa a la planxa o coberta de mochi. Tria un dolç per veure com es prepara i què porta a dins.</p>
     </div>
 
-    <div class="filter" id="filtre" hidden>
+    <div class="filter" id="filtre">
       <label for="nom-dolc"><include src="src/partials/icones/search.html"></include> Filtra pel nom del dolç</label>
       <input id="nom-dolc" type="search" placeholder="Per exemple, dorayaki" aria-describedby="ajuda-filtre" autocomplete="off">
       <p id="ajuda-filtre" class="small">El llistat canvia mentre escrius. Esborra el text per tornar a veure tots dos dolços.</p>
