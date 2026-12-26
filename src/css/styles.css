@@ -1,5 +1,3 @@
-@import "npm:bootstrap-icons/font/bootstrap-icons.css";
-
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -105,7 +103,13 @@ p { margin: 0 0 1rem; }
   transition: background-color .2s ease-out;
 }
 .button:hover, .button:focus { background: #662d34; }
-.bi { margin-right: 0.3em; }
+.bi {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.3em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
 .button .bi, .text-link .bi {
   display: inline-block;
   margin-right: 0;

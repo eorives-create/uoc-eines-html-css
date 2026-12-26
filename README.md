@@ -30,7 +30,7 @@ El resultat es desa a `dist`. `netlify.toml` indica l’ordre de compilació, la
 | Carpeta o fitxer | Contingut |
 | --- | --- |
 | `src/*.html` | Les cinc pàgines |
-| `src/partials/` | Capçalera, peu i dibuix de la tassa |
+| `src/partials/` | Capçalera, peu, dibuix de la tassa i icones |
 | `src/css/styles.css` | Estils |
 | `src/js/categoria.js` | Filtre pel nom del dolç |
 | `src/js/galeria.js` | Ampliació de les fotografies |
@@ -66,6 +66,6 @@ Els botons i els enllaços del menú canvien de color quan hi passes el ratolí 
 
 Parcel compila el web. `posthtml-include` incorpora la capçalera i el peu, i Sharp processa les fotografies. `rimraf` neteja els fitxers generats i `npm-run-all` encadena les tasques.
 
-`baguettebox.js` permet ampliar les fotografies i passar-les amb les fletxes. `bootstrap-icons` aporta les icones de cerca, llista i navegació.
+`baguettebox.js` permet ampliar les fotografies i passar-les amb les fletxes. Les quatre icones de Bootstrap Icons s’inclouen com a SVG en línia des de `src/partials/icones/`.
 
 `package-lock.json` fixa les versions resoltes. `node_modules`, `dist` i `.parcel-cache` estan exclosos de Git.
