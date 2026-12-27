@@ -1,21 +1,21 @@
-const boto = document.getElementById('carrega-video');
-const marc = document.getElementById('reproductor');
+const button = document.getElementById('carrega-video');
+const player = document.getElementById('reproductor');
 
-boto.addEventListener('click', () => {
-  const video = document.createElement('iframe');
+button.addEventListener('click', () => {
+  const iframe = document.createElement('iframe');
 
-  video.title = marc.getAttribute('data-titol');
-  video.width = '560';
-  video.height = '315';
-  video.setAttribute('allow', 'encrypted-media; picture-in-picture');
-  video.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-  video.setAttribute('allowfullscreen', '');
-  video.src = marc.getAttribute('data-src');
+  iframe.title = player.getAttribute('data-titol');
+  iframe.width = '560';
+  iframe.height = '315';
+  iframe.setAttribute('allow', 'encrypted-media; picture-in-picture');
+  iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  iframe.setAttribute('allowfullscreen', '');
+  iframe.src = player.getAttribute('data-src');
 
-  marc.appendChild(video);
-  marc.hidden = false;
-  boto.hidden = true;
-  video.focus();
+  player.appendChild(iframe);
+  player.hidden = false;
+  button.hidden = true;
+  iframe.focus();
 }, { once: true });
 
-boto.hidden = false;
+button.hidden = false;
